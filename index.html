@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educación Inclusiva · Maribel Reyes Vega</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c1:#0F0C29; --c2:#302B63; --c3:#24243e;
+  --accent:#7C3AED; --accent2:#06B6D4;
+  --gold:#F59E0B; --rose:#F43F5E; --green:#10B981;
+  --text:#F1F5F9; --muted:#94A3B8;
+  --card:rgba(255,255,255,0.05);
+  --border:rgba(255,255,255,0.1);
+  --ff:'Space Grotesk',sans-serif;
+  --ffs:'Fraunces',Georgia,serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff);
+  color:var(--text);
+  overflow-x:hidden;
+  background:var(--c1);
+}
+
+/* ═══════════════════════════════
+   ANIMATED BACKGROUND
+═══════════════════════════════ */
+#bg-canvas{
+  position:fixed;inset:0;z-index:0;
+  pointer-events:none;
+}
+
+/* Aurora blobs */
+.aurora{
+  position:fixed;z-index:0;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:0.35;
+  pointer-events:none;
+  animation:drift 18s ease-in-out infinite;
+}
+.aurora-1{
+  width:clamp(300px,60vw,700px);height:clamp(300px,60vw,700px);
+  background:radial-gradient(circle,#7C3AED,#4C1D95 60%,transparent);
+  top:-15%;left:-10%;
+  animation-duration:22s;
+}
+.aurora-2{
+  width:clamp(250px,50vw,600px);height:clamp(250px,50vw,600px);
+  background:radial-gradient(circle,#06B6D4,#0E7490 60%,transparent);
+  bottom:-10%;right:-10%;
+  animation-duration:28s;animation-delay:-8s;
+}
+.aurora-3{
+  width:clamp(200px,40vw,500px);height:clamp(200px,40vw,500px);
+  background:radial-gradient(circle,#F43F5E,#9F1239 60%,transparent);
+  top:40%;left:30%;
+  animation-duration:20s;animation-delay:-14s;opacity:.2;
+}
+.aurora-4{
+  width:clamp(200px,35vw,450px);height:clamp(200px,35vw,450px);
+  background:radial-gradient(circle,#10B981,#064E3B 60%,transparent);
+  top:20%;right:15%;
+  animation-duration:25s;animation-delay:-5s;opacity:.18;
+}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) scale(1);}
+  25%{transform:translate(3%,4%) scale(1.05);}
+  50%{transform:translate(-2%,6%) scale(0.97);}
+  75%{transform:translate(5%,-3%) scale(1.03);}
+}
+
+/* Floating particles */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.pt{
+  position:absolute;
+  border-radius:50%;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:.4;}
+  100%{transform:translateY(-10vh) scale(1);opacity:0;}
+}
+
+/* Grid lines */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(124,58,237,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,58,237,.06) 1px,transparent 1px);
+  background-size:clamp(30px,6vw,60px) clamp(30px,6vw,60px);
+}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(.75rem,4vw,2rem);
+  background:rgba(15,12,41,0.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:var(--ffs);
+  font-size:clamp(13px,3vw,15px);
+  font-style:italic;color:var(--accent2);
+  text-decoration:none;white-space:nowrap;
+}
+.nav-links{
+  display:flex;gap:clamp(2px,.8vw,4px);
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{
+  font-size:clamp(9px,1.8vw,11px);font-weight:500;
+  color:var(--muted);text-decoration:none;
+  padding:4px clamp(6px,1.5vw,10px);border-radius:6px;
+  border:1px solid transparent;transition:all .2s;white-space:nowrap;
+}
+.nav-links a:hover{
+  background:rgba(124,58,237,.2);
+  border-color:rgba(124,58,237,.4);color:var(--text);
+}
+.nav-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(124,58,237,.15);
+  border:1px solid rgba(124,58,237,.3);
+  border-radius:20px;padding:4px 10px;
+  font-size:clamp(9px,1.8vw,11px);font-weight:600;color:#a78bfa;
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-pill span{
+  width:6px;height:6px;border-radius:50%;
+  background:#a78bfa;
+  box-shadow:0 0 6px #a78bfa;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ═══════════════════════════════
+   SCROLL TOP
+═══════════════════════════════ */
+#topbtn{
+  position:fixed;bottom:clamp(16px,4vw,24px);right:clamp(16px,4vw,24px);
+  z-index:600;width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;color:#fff;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.8);transition:all .3s;
+  box-shadow:0 0 20px rgba(124,58,237,.5);
+}
+#topbtn.v{opacity:1;transform:scale(1);}
+
+/* ═══════════════════════════════
+   REVEAL
+═══════════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════════════════
+   GLASS CARD MIXIN
+═══════════════════════════════ */
+.glass{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:clamp(14px,3vw,20px);
+}
+
+/* ═══════════════════════════════
+   SECTION WRAPPER
+═══════════════════════════════ */
+.sec{
+  position:relative;z-index:1;
+  max-width:1080px;margin:0 auto;
+  padding:clamp(3.5rem,8vw,6rem) clamp(1rem,5vw,2rem);
+}
+
+/* SECTION HEADER */
+.sh{margin-bottom:clamp(1.5rem,4vw,2.5rem);}
+.sh-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:clamp(9px,1.8vw,10px);font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem;
+  padding:3px 10px;border-radius:4px;
+}
+.sh h2{
+  font-family:var(--ffs);
+  font-size:clamp(1.8rem,5.5vw,3rem);
+  line-height:1.15;
+}
+.sh h2 em{font-style:italic;}
+.sh p{font-size:clamp(12.5px,2.5vw,14.5px);color:var(--muted);margin-top:.5rem;max-width:540px;}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+#hero{
+  position:relative;z-index:1;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(58px + clamp(2rem,5vw,3rem)) clamp(1rem,5vw,2.5rem) clamp(2rem,5vw,3rem);
+  max-width:1080px;margin:0 auto;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:clamp(9px,2vw,10px);font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent2);margin-bottom:clamp(1rem,3vw,1.5rem);
+}
+.hero-eyebrow::before{
+  content:'';width:24px;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:1px;display:block;
+}
+h1.htitle{
+  font-family:var(--ffs);
+  font-size:clamp(2.4rem,8vw,5.5rem);
+  line-height:1.05;margin-bottom:clamp(.75rem,2vw,1rem);
+  letter-spacing:-.02em;
+}
+h1.htitle .w1{
+  background:linear-gradient(135deg,#a78bfa,#38bdf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+h1.htitle .w2{color:#fb7185;}
+h1.htitle .w3{color:#34d399;}
+.hero-sub{
+  font-size:clamp(13px,2.5vw,16px);color:var(--muted);
+  line-height:1.8;max-width:520px;margin-bottom:clamp(1.5rem,4vw,2.5rem);
+}
+
+/* Author pill */
+.author-pill{
+  display:inline-flex;align-items:center;gap:clamp(10px,2vw,14px);
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:100px;
+  padding:clamp(8px,2vw,10px) clamp(16px,3vw,20px) clamp(8px,2vw,10px) clamp(8px,2vw,10px);
+  backdrop-filter:blur(12px);
+}
+.av-ring{
+  width:clamp(38px,8vw,46px);height:clamp(38px,8vw,46px);
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--rose));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ffs);font-size:clamp(13px,3vw,16px);
+  font-weight:700;color:#fff;flex-shrink:0;
+  box-shadow:0 0 16px rgba(124,58,237,.5);
+}
+.av-text .av-name{font-size:clamp(13px,2.5vw,15px);font-weight:600;}
+.av-text .av-role{font-size:clamp(10px,1.8vw,11px);color:var(--muted);}
+.av-text .av-univ{font-size:clamp(10px,1.8vw,11px);color:var(--accent2);font-weight:500;}
+
+/* Floating stat cards below hero */
+.hero-stats{
+  display:flex;gap:clamp(.6rem,2vw,1rem);
+  flex-wrap:wrap;margin-top:clamp(1.5rem,4vw,2.5rem);
+}
+.h-stat{
+  flex:1;min-width:clamp(100px,20vw,130px);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:clamp(10px,2vw,14px);
+  padding:clamp(.75rem,2vw,1rem);
+  text-align:center;
+  transition:transform .2s,background .2s;
+}
+.h-stat:hover{transform:translateY(-3px);background:rgba(255,255,255,0.08);}
+.h-stat-num{
+  font-family:var(--ffs);
+  font-size:clamp(1.5rem,4vw,2.2rem);
+  font-weight:700;line-height:1;
+}
+.h-stat-lbl{font-size:clamp(9px,1.8vw,10px);color:var(--muted);margin-top:4px;font-weight:500;}
+
+/* ═══════════════════════════════
+   CONCEPTOS — mosaic grid
+═══════════════════════════════ */
+#conceptos{}
+.mosaic{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(clamp(240px,40vw,290px),1fr));
+  gap:clamp(.75rem,2vw,1rem);
+}
+.mc{
+  border-radius:clamp(14px,3vw,18px);
+  overflow:hidden;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  position:relative;
+}
+.mc:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+}
+.mc-glow{
+  position:absolute;inset:0;border-radius:inherit;
+  opacity:0;transition:opacity .3s;
+  pointer-events:none;
+}
+.mc:hover .mc-glow{opacity:1;}
+.mc-img{width:100%;height:clamp(120px,22vw,155px);object-fit:cover;display:block;}
+.mc-body{padding:clamp(.9rem,2.5vw,1.1rem);}
+.mc-tag{
+  display:inline-block;
+  font-size:clamp(8px,1.6vw,9px);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:4px;margin-bottom:.5rem;
+}
+.mc h3{
+  font-family:var(--ffs);
+  font-size:clamp(1rem,2.8vw,1.2rem);margin-bottom:.4rem;
+}
+.mc p{font-size:clamp(11.5px,2vw,12.5px);color:var(--muted);line-height:1.6;}
+.mc-ex{
+  border-radius:8px;padding:clamp(.55rem,1.5vw,.7rem);margin-top:.6rem;
+  font-size:clamp(10.5px,1.8vw,11.5px);line-height:1.55;color:var(--muted);
+}
+.mc-ex strong{
+  display:block;font-size:clamp(8px,1.5vw,9px);font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;
+}
+.mc-more{
+  display:none;padding:0 clamp(.9rem,2.5vw,1.1rem) clamp(.9rem,2.5vw,1.1rem);
+}
+.mc-more p{font-size:clamp(11px,2vw,12px);color:var(--muted);line-height:1.65;}
+.mc.open .mc-more{display:block;}
+.mc-btn{
+  width:100%;border:none;background:transparent;
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:clamp(.5rem,1.5vw,.7rem) clamp(.9rem,2.5vw,1.1rem);
+  font-size:clamp(10px,2vw,11px);font-weight:600;color:var(--muted);
+  cursor:pointer;text-align:left;transition:color .2s,background .2s;
+}
+.mc-btn:hover{background:rgba(255,255,255,0.04);color:var(--text);}
+
+/* ═══════════════════════════════
+   POLÍTICAS — glowing timeline
+═══════════════════════════════ */
+#politicas{background:rgba(0,0,0,0.2);}
+.tl{
+  position:relative;
+  padding-left:clamp(26px,5vw,40px);
+  display:flex;flex-direction:column;gap:clamp(.75rem,2vw,1rem);
+}
+.tl::before{
+  content:'';position:absolute;
+  left:clamp(6px,1.2vw,9px);top:10px;bottom:10px;
+  width:2px;
+  background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--rose));
+  border-radius:1px;
+  box-shadow:0 0 8px rgba(124,58,237,.4);
+}
+.tl-item{position:relative;cursor:pointer;}
+.tl-dot{
+  position:absolute;
+  left:calc(clamp(-26px,-5vw,-40px) + clamp(2px,.6vw,4px));
+  top:clamp(12px,2.5vw,16px);
+  width:clamp(14px,2.5vw,18px);height:clamp(14px,2.5vw,18px);
+  border-radius:50%;
+  background:var(--c1);border:2px solid var(--accent);
+  transition:all .25s;z-index:2;
+  box-shadow:0 0 0 0 rgba(124,58,237,0);
+}
+.tl-item:hover .tl-dot,.tl-item.o .tl-dot{
+  background:var(--accent);
+  box-shadow:0 0 12px rgba(124,58,237,.6),0 0 0 4px rgba(124,58,237,.15);
+  transform:scale(1.2);
+}
+.tl-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:clamp(10px,2vw,14px);
+  padding:clamp(.8rem,2.5vw,1.1rem);
+  transition:all .25s;
+}
+.tl-item:hover .tl-card,.tl-item.o .tl-card{
+  background:rgba(124,58,237,0.08);
+  border-color:rgba(124,58,237,.3);
+  box-shadow:0 4px 24px rgba(124,58,237,.1);
+}
+.tl-yr{
+  font-size:clamp(9px,1.8vw,10px);font-weight:700;
+  letter-spacing:.12em;color:var(--accent2);margin-bottom:3px;
+}
+.tl-t{
+  font-family:var(--ffs);
+  font-size:clamp(.9rem,2.5vw,1.05rem);
+  font-weight:700;margin-bottom:2px;
+}
+.tl-lead{font-size:clamp(11.5px,2vw,12.5px);color:var(--muted);}
+.tl-body{display:none;margin-top:.75rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,0.07);}
+.tl-item.o .tl-body{display:block;}
+.tl-body p{font-size:clamp(11.5px,2vw,12.5px);color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════
+   ROL DOCENTE
+═══════════════════════════════ */
+#rol{}
+.rol-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(1rem,3vw,2rem);
+  align-items:start;
+}
+@media(max-width:640px){.rol-grid{grid-template-columns:1fr;}}
+
+.rol-visual{
+  border-radius:clamp(14px,3vw,20px);
+  overflow:hidden;
+  position:sticky;top:68px;
+}
+.rol-visual img{width:100%;height:clamp(200px,35vw,280px);object-fit:cover;display:block;}
+.rol-visual-body{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-top:none;
+  padding:clamp(1rem,3vw,1.25rem);
+}
+.rol-visual-body h3{
+  font-family:var(--ffs);
+  font-size:clamp(1rem,3vw,1.2rem);margin-bottom:.5rem;
+}
+.rol-visual-body p{font-size:clamp(11.5px,2vw,12.5px);color:var(--muted);line-height:1.65;}
+@media(max-width:640px){.rol-visual{position:static;}}
+
+.rol-list{display:flex;flex-direction:column;gap:clamp(.55rem,1.5vw,.75rem);}
+.ri{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:clamp(10px,2vw,14px);
+  padding:clamp(.8rem,2vw,1rem) clamp(.9rem,2.5vw,1.1rem);
+  cursor:pointer;transition:all .25s;
+  display:flex;gap:clamp(8px,2vw,12px);align-items:flex-start;
+}
+.ri:hover{border-color:rgba(244,63,94,.35);transform:translateX(4px);}
+.ri.a{
+  background:rgba(244,63,94,0.07);
+  border-color:rgba(244,63,94,.4);
+  box-shadow:0 0 20px rgba(244,63,94,.08);
+}
+.ri-ico{
+  width:clamp(32px,6vw,38px);height:clamp(32px,6vw,38px);
+  border-radius:clamp(7px,1.5vw,10px);
+  background:rgba(244,63,94,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(.9rem,2.5vw,1.1rem);flex-shrink:0;transition:background .2s;
+}
+.ri.a .ri-ico{background:rgba(244,63,94,.25);}
+.ri-name{font-size:clamp(12.5px,2.5vw,14px);font-weight:600;color:#fda4af;}
+.ri-desc{
+  display:none;font-size:clamp(11px,2vw,12px);
+  color:var(--muted);line-height:1.6;margin-top:4px;
+}
+.ri.a .ri-desc{display:block;}
+
+/* ═══════════════════════════════
+   RETOS — glow cards
+═══════════════════════════════ */
+#retos{background:rgba(0,0,0,0.2);}
+.retos-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(clamp(240px,40vw,300px),1fr));
+  gap:clamp(.75rem,2vw,1rem);
+}
+.reto{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:clamp(12px,2.5vw,16px);
+  overflow:hidden;cursor:pointer;
+  transition:all .25s;
+}
+.reto:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3);}
+.reto.o{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,0.05);}
+.reto-head{
+  display:flex;align-items:center;
+  padding:clamp(.8rem,2.5vw,1rem) clamp(.9rem,2.5vw,1.1rem);
+  gap:clamp(8px,2vw,12px);
+}
+.reto-n{
+  width:clamp(28px,5vw,34px);height:clamp(28px,5vw,34px);
+  border-radius:8px;
+  background:rgba(245,158,11,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(11px,2vw,13px);font-weight:700;color:var(--gold);
+  flex-shrink:0;transition:background .2s;
+}
+.reto.o .reto-n{background:var(--gold);color:#000;}
+.reto-t{font-size:clamp(12.5px,2.5vw,14px);font-weight:600;flex:1;}
+.reto-arr{font-size:clamp(16px,3.5vw,20px);color:var(--muted);transition:transform .3s;flex-shrink:0;}
+.reto.o .reto-arr{transform:rotate(90deg);}
+.reto-body{
+  display:none;
+  padding:0 clamp(.9rem,2.5vw,1.1rem) clamp(.9rem,2.5vw,1rem);
+  border-top:1px solid rgba(255,255,255,0.07);
+}
+.reto.o .reto-body{display:block;}
+.reto-body p{font-size:clamp(11.5px,2vw,13px);color:var(--muted);line-height:1.65;margin-top:.75rem;margin-bottom:.6rem;}
+.strat{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,158,11,.1);color:var(--gold);
+  font-size:clamp(10.5px,2vw,12px);font-weight:500;
+  padding:4px 10px;border-radius:6px;
+}
+
+/* ═══════════════════════════════
+   BIBLIOGRAFÍA
+═══════════════════════════════ */
+#bibliografia{}
+.refs{display:flex;flex-direction:column;gap:clamp(.75rem,2vw,1rem);}
+.ref{
+  background:rgba(255,255,255,0.04);
+  border-left:3px solid var(--accent);
+  border-radius:0 clamp(10px,2vw,14px) clamp(10px,2vw,14px) 0;
+  padding:clamp(.9rem,2.5vw,1.1rem) clamp(1rem,3vw,1.4rem);
+  border-top:1px solid rgba(255,255,255,0.06);
+  border-right:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:transform .2s,background .2s;
+}
+.ref:hover{transform:translateX(5px);background:rgba(255,255,255,0.06);}
+.ref-aut{font-size:clamp(9px,1.8vw,10px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.ref-tit{font-style:italic;color:var(--text);font-size:clamp(12.5px,2.5vw,14px);margin-bottom:3px;}
+.ref-src{font-size:clamp(11px,2vw,12px);color:var(--muted);}
+.ref-src a{color:var(--accent2);text-decoration:none;}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer{
+  position:relative;z-index:1;
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:clamp(2rem,5vw,3rem) clamp(1rem,5vw,2rem);
+  text-align:center;
+}
+footer p{font-size:clamp(11px,2.5vw,13px);color:var(--muted);line-height:1.8;}
+footer strong{color:var(--text);}
+.footer-glow{
+  display:inline-block;
+  font-family:var(--ffs);font-style:italic;
+  font-size:clamp(16px,4vw,22px);
+  background:linear-gradient(90deg,#a78bfa,#38bdf8,#fb7185);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:.75rem;
+}
+</style>
+</head>
+<body>
+
+<!-- AURORA BACKGROUND -->
+<div class="aurora aurora-1"></div>
+<div class="aurora aurora-2"></div>
+<div class="aurora aurora-3"></div>
+<div class="aurora aurora-4"></div>
+<div class="grid-bg"></div>
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Ed. Inclusiva</a>
+  <div class="nav-links">
+    <a href="#conceptos">Conceptos</a>
+    <a href="#politicas">Políticas</a>
+    <a href="#rol">Docente</a>
+    <a href="#retos">Retos</a>
+    <a href="#bibliografia">Refs</a>
+  </div>
+  <div class="nav-pill"><span></span>LIVE</div>
+</nav>
+
+<button id="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Arriba">↑</button>
+
+<!-- ══ HERO ══ -->
+<div id="hero">
+  <div class="hero-eyebrow">Recurso Educativo Digital · Maestría en las TIC</div>
+  <h1 class="htitle reveal">
+    <span class="w1">Políticas</span><br>
+    <span class="w2">Diversidad</span> &amp;<br>
+    <span class="w3">Educación</span><br>
+    Inclusiva
+  </h1>
+  <p class="hero-sub reveal" style="transition-delay:.1s">Un recorrido interactivo por los conceptos de discriminación, exclusión, inclusión y ética del cuidado, y el papel transformador del docente en la construcción de escuelas para todas las personas.</p>
+
+  <div class="author-pill reveal" style="transition-delay:.2s">
+    <div class="av-ring">MR</div>
+    <div class="av-text">
+      <div class="av-name">Maribel Reyes Vega</div>
+      <div class="av-role">Maestría en las TIC</div>
+      <div class="av-univ">Universidad Iberoamericana</div>
+    </div>
+  </div>
+
+  <div class="hero-stats reveal" style="transition-delay:.3s">
+    <div class="h-stat">
+      <div class="h-stat-num" style="background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">7</div>
+      <div class="h-stat-lbl">Conceptos clave</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num" style="background:linear-gradient(135deg,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">6</div>
+      <div class="h-stat-lbl">Hitos históricos</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num" style="background:linear-gradient(135deg,#fb7185,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">6</div>
+      <div class="h-stat-lbl">Roles docentes</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num" style="background:linear-gradient(135deg,#fbbf24,#a3e635);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">6</div>
+      <div class="h-stat-lbl">Retos y estrategias</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num" style="background:linear-gradient(135deg,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">5</div>
+      <div class="h-stat-lbl">Referencias APA</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONCEPTOS ══ -->
+<div id="conceptos" style="position:relative;z-index:1;padding:5rem 0;">
+<div class="sec" style="padding-top:0;padding-bottom:0;">
+  <div class="sh reveal">
+    <div class="sh-tag" style="background:rgba(244,63,94,.12);color:#fb7185;">Saberes cognitivos</div>
+    <h2>Conceptos <em>Clave</em></h2>
+    <p>Toca cada tarjeta para ampliar la definición y ver su aplicación en el contexto colombiano.</p>
+  </div>
+  <div class="mosaic">
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(244,63,94,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=560&q=75" alt="Estudiante excluido" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(244,63,94,.2);color:#fb7185">Exclusión activa</span>
+        <h3 style="color:#fb7185">Discriminación</h3>
+        <p>Trato diferenciado que anula derechos basado en raza, género, discapacidad o condición social.</p>
+        <div class="mc-ex" style="background:rgba(244,63,94,.08)"><strong style="color:#fb7185">📍 Colombia</strong>Estudiantes afrodescendientes que reciben menor atención o son sancionados por sus expresiones culturales.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>La Ley 1482 de 2011 tipifica la discriminación. En el aula opera de forma directa (rechazo explícito) e indirecta (normas aparentemente neutras que perjudican a grupos específicos). Requiere una pedagogía activa de la equidad.</p></div>
+    </div>
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(249,115,22,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=560&q=75" alt="Niña sola fuera del aula" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(249,115,22,.2);color:#fb923c">Barrera sistémica</span>
+        <h3 style="color:#fb923c">Exclusión</h3>
+        <p>Marginación de grupos del sistema educativo por pobreza, discapacidad, etnia o territorio.</p>
+        <div class="mc-ex" style="background:rgba(249,115,22,.08)"><strong style="color:#fb923c">📍 Colombia</strong>Niñez del Chocó y la Amazonía sin acceso a secundaria por ausencia de infraestructura y docentes formados.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>La exclusión perpetúa ciclos de pobreza. El Plan Decenal 2016–2026 la prioriza. Más de 260 millones de niños estaban fuera de la escuela antes de la pandemia (UNESCO, 2020), con impacto desproporcionado en zonas rurales.</p></div>
+    </div>
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(16,185,129,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=560&q=75" alt="Niños aprendiendo juntos" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(16,185,129,.2);color:#34d399">Derecho fundamental</span>
+        <h3 style="color:#34d399">Inclusión</h3>
+        <p>Transformación del sistema para que responda a la diversidad de quienes aprenden, no al revés.</p>
+        <div class="mc-ex" style="background:rgba(16,185,129,.08)"><strong style="color:#34d399">📍 Colombia</strong>Decreto 1421 de 2017: ajustes razonables obligatorios para estudiantes con discapacidad en todas las instituciones.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>Para Skliar (2002), la inclusión no es integrar al diferente al sistema existente, sino transformar el sistema. Implica DUA, currículos flexibles y evaluación diferenciada que reconozca ritmos y estilos diversos de aprendizaje.</p></div>
+    </div>
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(6,182,212,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=560&q=75" alt="Docente con estudiante" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(6,182,212,.2);color:#22d3ee">Marco filosófico</span>
+        <h3 style="color:#22d3ee">Ética del Cuidado</h3>
+        <p>Prioriza las relaciones de interdependencia y la atención a necesidades concretas de cada persona.</p>
+        <div class="mc-ex" style="background:rgba(6,182,212,.08)"><strong style="color:#22d3ee">📍 Colombia</strong>Programas de bienestar socioemocional en colegios de Bogotá donde el docente acompaña trayectorias vitales.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>Nussbaum propone 10 capacidades humanas centrales que la educación debe desarrollar (Guichot, 2015, pp. 45–58). Sen añade el concepto de agencia. Colmenarejo (2016, pp. 121–145) articula este enfoque con la justicia social y la sostenibilidad.</p></div>
+    </div>
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(168,85,247,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=560&q=75" alt="Aulas separadas" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(168,85,247,.2);color:#c084fc">Separación sistémica</span>
+        <h3 style="color:#c084fc">Segregación</h3>
+        <p>Separación de grupos en espacios diferenciados que niega la convivencia en diversidad.</p>
+        <div class="mc-ex" style="background:rgba(168,85,247,.08)"><strong style="color:#c084fc">📍 Colombia</strong>Una de las mayores tasas de segregación escolar de América Latina (PISA 2018), con brechas de hasta 80 puntos.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>La segregación escolar reproduce la desigualdad estructural y limita la movilidad social. Las brechas de aprendizaje entre colegios de élite y colegios públicos equivalen a dos años de escolaridad, perpetuando la inequidad.</p></div>
+    </div>
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(245,158,11,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=560&q=75" alt="Ambiente escolar jerárquico" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(245,158,11,.2);color:#fbbf24">Control y poder</span>
+        <h3 style="color:#fbbf24">Autoritarismo</h3>
+        <p>Ejercicio coercitivo del poder que silencia voces e inhibe la participación del estudiantado.</p>
+        <div class="mc-ex" style="background:rgba(245,158,11,.08)"><strong style="color:#fbbf24">📍 Colombia</strong>Disciplina punitiva que sanciona expresiones de identidad cultural de comunidades indígenas o afrocolombianas.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>Skliar (2002) advierte contra pedagogías que buscan «reformar» al diferente para normalizarlo. El autoritarismo opera desde la idea de que existe un modelo único de estudiante ideal, negando la riqueza de la diversidad.</p></div>
+    </div>
+
+    <div class="mc reveal" onclick="toggleMc(this)">
+      <div class="mc-glow" style="background:radial-gradient(circle at 50% 50%,rgba(239,68,68,.15),transparent 70%)"></div>
+      <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?w=560&q=75" alt="Diversidad étnica en aula" onerror="this.style.display='none'">
+      <div class="mc-body">
+        <span class="mc-tag" style="background:rgba(239,68,68,.2);color:#f87171">Discriminación étnica</span>
+        <h3 style="color:#f87171">Racismo Educativo</h3>
+        <p>Sistema de creencias que establece jerarquías raciales, reproduciendo desigualdades en el aula.</p>
+        <div class="mc-ex" style="background:rgba(239,68,68,.08)"><strong style="color:#f87171">📍 Colombia</strong>Invisibilización de la historia y saberes afrocolombianos e indígenas en currículos y materiales oficiales.</div>
+      </div>
+      <button class="mc-btn">＋ Ampliar</button>
+      <div class="mc-more"><p>La Cátedra de Estudios Afrocolombianos (Ley 70/1993) busca contrarrestar el racismo estructural. La educación antirracista exige revisión crítica de materiales, lenguajes pedagógicos y relaciones de poder visibles e invisibles.</p></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══ POLÍTICAS ══ -->
+<div id="politicas" style="position:relative;z-index:1;background:rgba(0,0,0,.25);padding:5rem 0;">
+<div class="sec" style="padding-top:0;padding-bottom:0;">
+  <div class="sh reveal">
+    <div class="sh-tag" style="background:rgba(6,182,212,.12);color:#22d3ee">Recorrido histórico</div>
+    <h2>Políticas Públicas <em>&amp; Tiempo</em></h2>
+    <p>Hitos internacionales y colombianos. Toca cada uno para expandirlo.</p>
+  </div>
+  <div class="tl reveal">
+
+    <div class="tl-item" onclick="toggleTl(this)">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-yr">🌐 1990 · JOMTIEN, TAILANDIA</div>
+        <div class="tl-t">Conferencia Mundial: Educación para Todos</div>
+        <div class="tl-lead">Marco global que reconoce la educación como derecho universal.</div>
+        <div class="tl-body"><p>Reunió a 155 países, UNICEF, UNESCO y el Banco Mundial. Por primera vez se plantea la exclusión educativa como problema sistémico, no individual. Establece metas de universalización de educación primaria como punto de partida de los marcos normativos internacionales.</p></div>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggleTl(this)">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-yr">🌐 1994 · SALAMANCA, ESPAÑA</div>
+        <div class="tl-t">Declaración de Salamanca — UNESCO</div>
+        <div class="tl-lead">92 países adoptan la educación integradora para personas con NEE.</div>
+        <div class="tl-body"><p>Considera que las escuelas ordinarias con orientación inclusiva son el medio más eficaz para combatir actitudes discriminatorias. Introduce el concepto de NEE y llama a reformar sistemas educativos completos, no solo crear aulas especiales paralelas.</p></div>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggleTl(this)">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-yr">🇨🇴 1994 · COLOMBIA</div>
+        <div class="tl-t">Ley 115 — Ley General de Educación</div>
+        <div class="tl-lead">Marco educativo que integra principios de diversidad y reconoce la etnoeducación.</div>
+        <div class="tl-body"><p>El Artículo 46 establece la integración de personas con limitaciones al sistema regular. Reconoce la etnoeducación como derecho de comunidades indígenas y afrocolombianas. Define la educación como proceso integral que considera a la persona en su totalidad.</p></div>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggleTl(this)">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-yr">🌐 2006 · ONU</div>
+        <div class="tl-t">Convención sobre Derechos de Personas con Discapacidad</div>
+        <div class="tl-lead">Artículo 24: educación inclusiva sin discriminación. Ratificada por Colombia en 2011.</div>
+        <div class="tl-body"><p>Marca el cambio paradigmático: de integración a inclusión plena. Obliga a garantizar acceso a educación de calidad en igualdad de condiciones. Introduce «ajustes razonables» como obligación estatal no discrecional.</p></div>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggleTl(this)">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-yr">🌐 2015 · ONU</div>
+        <div class="tl-t">ODS 4 — Agenda 2030</div>
+        <div class="tl-lead">"Garantizar educación inclusiva, equitativa y de calidad para todas las personas."</div>
+        <div class="tl-body"><p>El ODS 4 articula educación con reducción de desigualdades y desarrollo sostenible. Incluye metas sobre disparidades de género, acceso de personas vulnerables y formación docente. Colombia se comprometió como hoja de ruta hasta 2030.</p></div>
+      </div>
+    </div>
+
+    <div class="tl-item" onclick="toggleTl(this)">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-yr">🇨🇴 2017 · COLOMBIA</div>
+        <div class="tl-t">Decreto 1421 — Marco de Educación Inclusiva</div>
+        <div class="tl-lead">Ningún colegio puede negar la matrícula a personas con discapacidad.</div>
+        <div class="tl-body"><p>Crea el DIAR (Documento Individual de Ajustes Razonables) y obliga a implementar DUA. Establece responsabilidades específicas para docentes, directivos y secretarías. Es el marco normativo más sólido de educación inclusiva en la historia de Colombia.</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══ ROL DOCENTE ══ -->
+<div id="rol" style="position:relative;z-index:1;padding:5rem 0;">
+<div class="sec" style="padding-top:0;padding-bottom:0;">
+  <div class="sh reveal">
+    <div class="sh-tag" style="background:rgba(244,63,94,.12);color:#fda4af">Agente transformador</div>
+    <h2>Rol del <em>Docente</em> Inclusivo</h2>
+    <p>Toca cada dimensión para explorarla en profundidad.</p>
+  </div>
+  <div class="rol-grid">
+    <div class="rol-visual reveal">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80"
+           alt="Docente inclusiva con estudiantes"
+           onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700'">
+      <div class="rol-visual-body">
+        <h3>El Docente como Sujeto Ético</h3>
+        <p>Sus decisiones cotidianas tienen consecuencias concretas sobre las trayectorias de vida de quienes aprenden. Desde Skliar (2002), la pedagogía de la diferencia exige reconocer al otro en su alteridad, no como problema a resolver sino como sujeto pleno con derecho a existir.</p>
+      </div>
+    </div>
+    <div class="rol-list reveal" style="transition-delay:.15s">
+      <div class="ri a" onclick="actRol(this)">
+        <div class="ri-ico">🤝</div>
+        <div><div class="ri-name">Mediador/a de diversidades</div><div class="ri-desc">Facilita el diálogo entre saberes, culturas y capacidades diversas. Transforma conflictos en oportunidades de aprendizaje colectivo sin jerarquizar estilos ni ritmos.</div></div>
+      </div>
+      <div class="ri" onclick="actRol(this)">
+        <div class="ri-ico">⚖️</div>
+        <div><div class="ri-name">Garante de derechos</div><div class="ri-desc">Conoce y aplica el marco normativo (Decreto 1421, Convención ONU) para asegurar que ningún estudiante sea discriminado. Actúa como primer referente de protección.</div></div>
+      </div>
+      <div class="ri" onclick="actRol(this)">
+        <div class="ri-ico">🏗️</div>
+        <div><div class="ri-name">Diseñador/a de ambientes</div><div class="ri-desc">Crea espacios físicos y simbólicos accesibles. Aplica DUA para ofrecer múltiples formas de representación, acción y motivación según cada estudiante.</div></div>
+      </div>
+      <div class="ri" onclick="actRol(this)">
+        <div class="ri-ico">🔬</div>
+        <div><div class="ri-name">Investigador/a reflexivo/a</div><div class="ri-desc">Analiza críticamente sus prácticas, identifica barreras invisibles y se actualiza permanentemente. La reflexión sistemática es condición de la mejora continua.</div></div>
+      </div>
+      <div class="ri" onclick="actRol(this)">
+        <div class="ri-ico">🚀</div>
+        <div><div class="ri-name">Agente de cambio institucional</div><div class="ri-desc">Transforma estructuras excluyentes, incide en políticas escolares y construye alianzas para crear culturas institucionales más justas y equitativas.</div></div>
+      </div>
+      <div class="ri" onclick="actRol(this)">
+        <div class="ri-ico">💚</div>
+        <div><div class="ri-name">Promotor/a de la ética del cuidado</div><div class="ri-desc">Desde Nussbaum (2015), desarrolla las 10 capacidades humanas centrales, priorizando el bienestar emocional como fundamento del aprendizaje y la vida digna.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ RETOS ══ -->
+<div id="retos" style="position:relative;z-index:1;background:rgba(0,0,0,.25);padding:5rem 0;">
+<div class="sec" style="padding-top:0;padding-bottom:0;">
+  <div class="sh reveal">
+    <div class="sh-tag" style="background:rgba(245,158,11,.12);color:#fbbf24">Agenda pendiente</div>
+    <h2>Retos y <em>Desafíos</em></h2>
+    <p>Cada reto es también una oportunidad de transformación. Toca para desbloquear.</p>
+  </div>
+  <div class="retos-grid reveal">
+    <div class="reto o" onclick="togReto(this)">
+      <div class="reto-head"><div class="reto-n">01</div><div class="reto-t">Formación docente insuficiente en diversidad</div><span class="reto-arr">›</span></div>
+      <div class="reto-body">
+        <p>Los programas de formación inicial rara vez incluyen educación inclusiva, diversidad funcional o etnoeducación, dejando a docentes sin herramientas para aulas heterogéneas.</p>
+        <span class="strat">✨ Formación en servicio con DUA y comunidades de práctica docente</span>
+      </div>
+    </div>
+    <div class="reto" onclick="togReto(this)">
+      <div class="reto-head"><div class="reto-n">02</div><div class="reto-t">Barreras actitudinales y culturales</div><span class="reto-arr">›</span></div>
+      <div class="reto-body">
+        <p>Creencias sobre la «normalidad» generan expectativas bajas incluso en docentes bien intencionados. El racismo, clasismo y capacitismo operan de forma sutil en el currículo oculto.</p>
+        <span class="strat">✨ Talleres de deconstrucción de prejuicios y revisión crítica intercultural</span>
+      </div>
+    </div>
+    <div class="reto" onclick="togReto(this)">
+      <div class="reto-head"><div class="reto-n">03</div><div class="reto-t">Recursos institucionales limitados</div><span class="reto-arr">›</span></div>
+      <div class="reto-body">
+        <p>Sin profesionales de apoyo, materiales accesibles ni tecnología adaptativa, la inclusión recae solo sobre el docente de aula, generando agotamiento y resultados insuficientes.</p>
+        <span class="strat">✨ Alianzas interinstitucionales y TIC accesibles de uso libre</span>
+      </div>
+    </div>
+    <div class="reto" onclick="togReto(this)">
+      <div class="reto-head"><div class="reto-n">04</div><div class="reto-t">Currículos poco flexibles</div><span class="reto-arr">›</span></div>
+      <div class="reto-body">
+        <p>Los planes de estudio orientados a pruebas estandarizadas dificultan la personalización y excluyen formas de conocimiento no occidentales ni académicas.</p>
+        <span class="strat">✨ Diseño curricular intercultural flexible con DUA y saberes propios</span>
+      </div>
+    </div>
+    <div class="reto" onclick="togReto(this)">
+      <div class="reto-head"><div class="reto-n">05</div><div class="reto-t">Evaluación no diferenciada</div><span class="reto-arr">›</span></div>
+      <div class="reto-body">
+        <p>Instrumentos uniformes desconocen distintos ritmos y puntos de partida, generando exclusión disfrazada de objetividad que afecta especialmente a poblaciones vulnerables.</p>
+        <span class="strat">✨ Evaluación auténtica, portafolios y rúbricas por capacidades individuales</span>
+      </div>
+    </div>
+    <div class="reto" onclick="togReto(this)">
+      <div class="reto-head"><div class="reto-n">06</div><div class="reto-t">Resistencia familiar a la inclusión</div><span class="reto-arr">›</span></div>
+      <div class="reto-body">
+        <p>Algunas familias temen que la inclusión baje la calidad; otras desconfían del sistema por exclusiones históricas. Ambas necesitan acompañamiento y reconstrucción de confianza.</p>
+        <span class="strat">✨ Escuelas de familias con enfoque de derechos y participación en el DIAR</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ BIBLIOGRAFÍA ══ -->
+<div id="bibliografia" style="position:relative;z-index:1;padding:5rem 0;">
+<div class="sec" style="padding-top:0;padding-bottom:0;">
+  <div class="sh reveal">
+    <div class="sh-tag" style="background:rgba(124,58,237,.15);color:#a78bfa">Referencias académicas</div>
+    <h2>Bibliografía <em>APA</em></h2>
+    <p>Fuentes consultadas para la construcción de este recurso educativo digital.</p>
+  </div>
+  <div class="refs reveal">
+    <div class="ref" style="border-left-color:#fb7185">
+      <div class="ref-aut" style="color:#fb7185">Guichot Reina, V. (2015)</div>
+      <div class="ref-tit">El «enfoque de las capacidades» de Martha Nussbaum y sus consecuencias educativas: Hacia una pedagogía socrática y pluralista.</div>
+      <div class="ref-src"><em>Teoría de la Educación. Revista Interuniversitaria, 27</em>(2), 45–70. Consultar: pp. 45–58 (marco teórico) y pp. 58–70 (consecuencias educativas). <a href="https://doi.org/10.14201/teoredu2015272" target="_blank">doi:10.14201/teoredu2015272</a></div>
+    </div>
+    <div class="ref" style="border-left-color:#fbbf24">
+      <div class="ref-aut" style="color:#fbbf24">Skliar, C. (2002)</div>
+      <div class="ref-tit">¡Ay! ¿por qué nos reformaremos tanto? Notas para una pedagogía (improbable) de la diferencia.</div>
+      <div class="ref-src">En P. Gentili & G. Frigerio (Comps.), <em>Educar en tiempos de incertidumbre</em> (pp. 1–20). Miño y Dávila. Texto completo recomendado.</div>
+    </div>
+    <div class="ref" style="border-left-color:#22d3ee">
+      <div class="ref-aut" style="color:#22d3ee">Colmenarejo, R. (2016)</div>
+      <div class="ref-tit">Enfoque de capacidades y sostenibilidad. Aportaciones de Amartya Sen y Martha Nussbaum.</div>
+      <div class="ref-src"><em>Ideas y Valores, 65</em>(160), 121–149. Consultar: pp. 121–132 (Sen) y pp. 133–145 (Nussbaum). <a href="https://doi.org/10.15446/ideasyvalores.v65n160.44227" target="_blank">doi:10.15446/ideasyvalores</a></div>
+    </div>
+    <div class="ref" style="border-left-color:#34d399">
+      <div class="ref-aut" style="color:#34d399">Ministerio de Educación Nacional de Colombia (2017)</div>
+      <div class="ref-tit">Decreto 1421: Reglamentación de la educación inclusiva para población con discapacidad.</div>
+      <div class="ref-src">Diario Oficial. <a href="https://www.mineducacion.gov.co" target="_blank">www.mineducacion.gov.co</a></div>
+    </div>
+    <div class="ref" style="border-left-color:#c084fc">
+      <div class="ref-aut" style="color:#c084fc">UNESCO (1994)</div>
+      <div class="ref-tit">Declaración de Salamanca y Marco de Acción para las Necesidades Educativas Especiales.</div>
+      <div class="ref-src">UNESCO. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000098427_spa" target="_blank">unesdoc.unesco.org</a></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-glow">Educación Inclusiva · Maribel Reyes Vega</div>
+  <p><strong>Maribel Reyes Vega</strong> · Maestría en las TIC · Universidad Iberoamericana</p>
+  <p style="margin-top:.35rem;font-size:clamp(10px,2vw,11px);">Imágenes: Unsplash (libre de derechos) · Tipografía: Space Grotesk + Fraunces · Fondo: Aurora CSS animada</p>
+  <p style="font-size:clamp(10px,2vw,11px);">Resultado de aprendizaje: Establecer estrategias para el reconocimiento contextualizado de prácticas de exclusión, autoritarismo, segregación y racismo en contextos educativos.</p>
+</footer>
+
+<script>
+// Particles
+(function(){
+  const c=['#7C3AED','#06B6D4','#F43F5E','#10B981','#F59E0B'];
+  const p=document.getElementById('particles');
+  for(let i=0;i<28;i++){
+    const d=document.createElement('div');
+    const s=Math.random()*4+2;
+    d.className='pt';
+    d.style.cssText=`
+      width:${s}px;height:${s}px;
+      left:${Math.random()*100}%;
+      background:${c[Math.floor(Math.random()*c.length)]};
+      opacity:0.6;
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:-${Math.random()*20}s;
+    `;
+    p.appendChild(d);
+  }
+})();
+
+// Scroll top
+window.addEventListener('scroll',()=>{
+  document.getElementById('topbtn').classList.toggle('v',scrollY>400);
+});
+
+// Reveal
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}
+}),{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Cards
+function toggleMc(c){
+  const o=c.classList.contains('open');
+  c.classList.toggle('open');
+  c.querySelector('.mc-btn').textContent=o?'＋ Ampliar':'－ Cerrar';
+}
+// Timeline
+function toggleTl(i){
+  const was=i.classList.contains('o');
+  document.querySelectorAll('.tl-item').forEach(x=>x.classList.remove('o'));
+  if(!was)i.classList.add('o');
+}
+// Rol
+function actRol(i){
+  document.querySelectorAll('.ri').forEach(x=>x.classList.remove('a'));
+  i.classList.add('a');
+}
+// Retos
+function togReto(i){
+  const was=i.classList.contains('o');
+  document.querySelectorAll('.reto').forEach(x=>x.classList.remove('o'));
+  if(!was)i.classList.add('o');
+}
+// Nav smooth
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+<!--
+  Autora: Maribel Reyes Vega
+  Programa: Maestría en las TIC
+  Universidad: Universidad Iberoamericana
+-->
+</body>
+</html>
